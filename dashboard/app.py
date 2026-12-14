@@ -341,6 +341,10 @@ st.caption(
 # MYSQL SALES DATA
 # --------------------------------
 
+# --------------------------------
+# MYSQL SALES DATA
+# --------------------------------
+
 st.divider()
 st.header("Live MySQL Sales Data")
 
@@ -352,22 +356,21 @@ try:
 
     st.dataframe(sales_data, use_container_width=True)
 
-except Exception as e:
-    st.error(f"MySQL Error: {e}")
     st.subheader("Store-wise Sales Analysis")
+    store_sales = sales_data.groupby("store_name")["units_sold"].sum()
+    st.bar_chart(store_sales)
 
-store_sales = sales_data.groupby("store_name")["units_sold"].sum()
+    st.subheader("Category-wise Sales Analysis")
+    category_sales = sales_data.groupby("category")["units_sold"].sum()
+    st.bar_chart(category_sales)
 
-st.bar_chart(store_sales)
-st.subheader("Category-wise Sales Analysis")
+    st.subheader("Daily Sales Trend")
+    sales_data["sales_date"] = pd.to_datetime(sales_data["sales_date"])
+    daily_sales = sales_data.groupby("sales_date")["units_sold"].sum()
+    st.line_chart(daily_sales)
 
-category_sales = sales_data.groupby("category")["units_sold"].sum()
-
-st.bar_chart(category_sales)
-st.subheader("Daily Sales Trend")
-
-sales_data["sales_date"] = pd.to_datetime(sales_data["sales_date"])
-
-daily_sales = sales_data.groupby("sales_date")["units_sold"].sum()
-
-st.line_chart(daily_sales)
+except Exception:
+    st.warning(
+        "Live MySQL data is unavailable. "
+        "The forecasting and inventory dashboard is still available."
+    )
