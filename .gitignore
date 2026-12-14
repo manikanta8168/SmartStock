@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+
+# System files
+.DS_Store
+Thumbs.db
+models/best_random_forest.pkl
+data/processed/train.csv
+data/raw/train.csv
+data/processed/train_processed.csv
