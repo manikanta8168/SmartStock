@@ -1,55 +1,55 @@
 # SmartStock – Retail Demand Forecasting & Inventory Optimization
 
-## Project Overview
-SmartStock is a retail analytics system designed to forecast product demand and optimize inventory levels. It uses Machine Learning, Python, MySQL, and Streamlit to help retailers make data-driven inventory decisions.
+SmartStock is a data science project that analyzes retail sales data, forecasts product demand, and provides inventory recommendations to help businesses make better stock management decisions.
 
 ## Key Features
-- Retail sales data analysis.
-- Demand forecasting using Machine Learning.
-- Random Forest model for demand prediction.
-- Inventory optimization and reorder recommendations.
-- Store-wise and product-wise demand analysis.
-- Interactive Streamlit dashboard.
-- MySQL database integration.
-- Live sales analytics and visualizations.
+
+- **Data Analysis:** Explore and understand retail sales data.
+- **Data Preprocessing:** Clean and prepare data for machine learning.
+- **Exploratory Data Analysis:** Identify sales patterns and trends.
+- **Demand Forecasting:** Predict future product demand using machine learning.
+- **Model Evaluation:** Compare machine learning models and evaluate their performance.
+- **Inventory Optimization:** Generate reorder recommendations and identify inventory risks.
+- **Interactive Dashboard:** Visualize forecasts, inventory insights, and sales information.
+- **MySQL Integration:** Retrieve live sales data from a MySQL database.
 
 ## Technology Stack
-- **Programming:** Python
-- **Machine Learning:** Scikit-learn
-- **Data Analysis:** Pandas, NumPy
-- **Database:** MySQL
-- **Database Connectivity:** PyMySQL
-- **Dashboard:** Streamlit
-- **Model Storage:** Joblib
+
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Streamlit
+- MySQL
+- PyMySQL
+- Matplotlib
+- Jupyter Notebook
+- Git & GitHub
 
 ## Project Structure
+
 ```text
-smartstock/
+SmartStock/
 │
 ├── dashboard/
 │   ├── app.py
 │   ├── db_connection.py
-│   ├── test_connection.py
-│   ├── category_summary.csv
-│   └── store_summary.csv
-│
-├── database/
-│   └── database.py
+│   └── test_connection.py
 │
 ├── data/
 │   ├── raw/
 │   └── processed/
 │
+├── database/
+│   └── database.py
+│
 ├── models/
-│   └── best_random_forest.pkl
-│
 ├── notebooks/
-│   └── 01_data_understanding.ipynb
-│
 ├── reports/
 │
 ├── requirements.txt
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
 ## Installation
@@ -57,13 +57,13 @@ smartstock/
 1. Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/manikanta8168/SmartStock.git
 ```
 
 2. Navigate to the project directory:
 
 ```bash
-cd smartstock
+cd SmartStock
 ```
 
 3. Install dependencies:
@@ -72,31 +72,31 @@ cd smartstock
 pip install -r requirements.txt
 ```
 
-4. Configure MySQL:
-   - Create a database named `smartstock`.
-   - Create the required `stores`, `products`, and `sales` tables.
-   - Configure your MySQL credentials in `dashboard/db_connection.py`.
+4. Configure your MySQL credentials in a `.env` file:
 
-5. Run the dashboard:
+```env
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=smartstock
+```
+
+5. Create and populate the required MySQL database and tables.
+
+## Run the Dashboard
 
 ```bash
 streamlit run dashboard/app.py
 ```
 
-## Dashboard Modules
-1. Business Overview
-2. Demand Category Analysis
-3. Store-wise Inventory Analysis
-4. Top Product Families by Forecast Demand
-5. Inventory Recommendations
-6. Sales Forecast Preview
-7. Live MySQL Sales Data
-8. Store-wise Sales Analysis
-9. Category-wise Sales Analysis
-10. Daily Sales Trend
-
 ## Project Objective
-To improve retail inventory planning by combining demand forecasting, inventory optimization, and database-driven sales analytics.
+
+The main objective of SmartStock is to combine data analysis, machine learning, and database integration to support smarter retail inventory decisions, reduce stock-related risks, and improve demand planning.
 
 ## Author
-Manikanta Munakala
+
+**Manikanta Munakala**
+
+GitHub: [manikanta8168](https://github.com/manikanta8168)
+
+LinkedIn: [Manikanta Munakala](https://linkedin.com/in/manikanta-munakala-dev)
